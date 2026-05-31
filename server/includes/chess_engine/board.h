@@ -5,7 +5,7 @@
 #include <memory>     
 #include <vector>      
 #include "types.h"
-
+#include "piece.h"
 
 class Board {
 public:

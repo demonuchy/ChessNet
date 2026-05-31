@@ -2,8 +2,7 @@
 #define PIECE_H
 
 #include <cmath>  
-#include "types.h"  
-#include "piece.h"  
+#include "types.h"   
 
 
 class Board;

@@ -1,0 +1,25 @@
+
+server/build/
+client/build/
+cmake-build-*/
+*.o
+*.so
+*.a
+
+# Qt
+moc_*.cpp
+moc_*.h
+ui_*.h
+qrc_*.cpp
+*_autogen/
+
+# IDE
+.vscode/
+.idea/
+*.user
+*.swp
+
+# Системные
+.DS_Store
+Thumbs.db
+*.exe

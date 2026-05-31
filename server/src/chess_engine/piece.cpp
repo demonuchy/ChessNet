@@ -1,5 +1,5 @@
-#include "piece.h"
-#include "board.h"
+#include "chess_engine/piece.h"
+#include "chess_engine/board.h"
 
 
 bool BasePiece::isPathClear(const Point& to, const Board& board) const {

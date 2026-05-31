@@ -1,5 +1,5 @@
-#include "board.h"
-#include "piece.h"
+#include "chess_engine/board.h"
+#include "chess_engine/piece.h"
 
 Board::Board() : gameOver{false}, currentPlayer{White} {
     initBoard();
