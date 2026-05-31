@@ -2,8 +2,9 @@
 #define BOARD_H
 
 #include <cstdint>
-#include <QPoint>
-#include "piece.h"
+#include <memory>     
+#include <vector>      
+#include "types.h"
 
 
 class Board {
@@ -15,18 +16,20 @@ public:
     void initBoard();
 
     // Поставить фигуру на клетку низкоуровневая функция которая устанавливает любую фигуру на любую клетку 
-    void setPieceAt(const QPoint& to, std::unique_ptr<BasePiece> piece);
-    void setPieceAt(const QPoint& from, const QPoint& to);
+    void setPieceAt(const Point& to, std::unique_ptr<BasePiece> piece);
+    void setPieceAt(const Point& from, const Point& to);
 
     // Получить фигуру по координатам елсли клетка пуста возвращает nullptr
-    void getPieceAt(const QPoint& position) const;
+    const BasePiece* getPieceAt(const Point& position) const;
 
     // Получить все позиции фигур определенного цвета атакующие эту клетку 
-    QVector<Qpoint> getAttackAt(const QPoint& position, PieceColor color) const;
+    std::vector<Point> getAttackAt(const Point& position, PieceColor color) const;
+
+    void movePiece(const Point& from, const Point& to);
 
     // Проверка границ
-    bool checkingBoundaries(const QPoint& position) const {
-        return position.x() >= 0 && position.x() < 8 && position.y() >= 0 && position.y() < 8;
+    bool checkingBoundaries(const Point& position) const {
+        return position.x >= 0 && position.x < 8 && position.y >= 0 && position.y < 8;
     }
 
 private:
