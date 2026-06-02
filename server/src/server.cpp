@@ -67,13 +67,14 @@ std::pair<std::shared_ptr<Connection>, std::shared_ptr<Connection>> ConnectionMa
     std::cout << "Нашли пару игра начинаеться !" << std::endl;
     auto p2 = waitingQueue.front(); waitingQueue.pop();
     std::string gameId = generateGameId();
-    p1->gameId = gameId; p1->inGame = true;
-    p2->gameId = gameId; p2->inGame = true;
+    p1->gameId = gameId; p1->inGame = true; p1->inQueue = false;
+    p2->gameId = gameId; p2->inGame = true; p2->inQueue = false;
     return {p1, p2};
 }
 
 void ConnectionManager::addWaitingQueue(std::shared_ptr<Connection> conn){
     std::lock_guard<std::mutex> lock(mutex);
+    conn->inQueue = true;
     std::cout << "Игрок " << conn->uuid << " добавлен в очередь" << std::endl;
     waitingQueue.push(conn);
 }

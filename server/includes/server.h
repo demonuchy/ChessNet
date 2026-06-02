@@ -14,9 +14,10 @@ struct Connection {
     std::string uuid;
     tcp::socket socket;
     bool inGame;
+    bool inQueue;
     std::string gameId;
 
-    Connection(tcp::socket socket) : socket(std::move(socket)), inGame(false) {
+    Connection(tcp::socket socket) : socket(std::move(socket)), inGame(false), inQueue{false} {
         uuid = boost::uuids::to_string(boost::uuids::random_generator()());
     }
 };

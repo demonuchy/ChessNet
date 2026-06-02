@@ -66,6 +66,11 @@ void handleClient(tcp::socket socket, ConnectionManager& connManager) {
         std::cout << "Cleaned message: '" << message << "'" << std::endl;
 
         if (message == "Newgame") {
+            if(conn->inQueue || conn->inGame){
+                std::cout << "Игрок " << conn->uuid << " Уже в игре или ожидает" << std::endl;
+                boost::asio::write(conn->socket, boost::asio::buffer("You are already in queue!\n"));
+                continue;
+            }
             std::cout << "Player " << conn->uuid << " wants to play" << std::endl;
             connManager.addWaitingQueue(conn);
             boost::asio::write(conn->socket, boost::asio::buffer("Searching for opponent...\n"));
